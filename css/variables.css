@@ -1,0 +1,19 @@
+﻿:root {
+  --bg: #1B1512;
+  --surface: #241C17;
+  --gold: #C9A15A;
+  --wine: #6B1F2A;
+  --wine-hover: #7c2530;
+  --cream: #F0E6D8;
+  --muted: #8A7A6B;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Karla', sans-serif;
+  --radius: 8px;
+  --radius-sm: 4px;
+}

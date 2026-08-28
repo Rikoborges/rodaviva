@@ -1,0 +1,16 @@
+.site-footer {
+  text-align: center;
+  padding: var(--space-4) var(--space-3);
+  border-top: 1px solid var(--wine);
+  margin-top: var(--space-6);
+}
+
+.site-footer a {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}

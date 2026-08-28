@@ -1,0 +1,55 @@
+.photo-preview {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-3);
+  background: repeating-linear-gradient(135deg, var(--wine), var(--wine) 8px, #5a1a23 8px, #5a1a23 16px);
+  border: 1px solid var(--gold);
+  object-fit: cover;
+  display: block;
+}
+
+.ia-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.actions button {
+  flex: 1;
+}
+
+.upload-progress {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: var(--space-2);
+}
+
+.file-input-label {
+  display: block;
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: var(--space-3);
+}
+
+.file-input-label:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+#input-arquivo {
+  display: none;
+}

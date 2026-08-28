@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar — Roda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+
+<main>
+<section class="screen-center">
+  <div class="card">
+    <h1>Entrar</h1>
+    <p id="erro-login" class="error-text hidden"></p>
+    <form id="form-login">
+      <label for="email">E-mail</label>
+      <input type="text" id="email" required>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <a href="https://rikodevstudio.com" target="_blank" rel="noopener">Desenvolvido por Riko Dev Studio · rikodevstudio.com</a>
+  <p>Esse é um espaço privado só para o nosso grupo. As fotos e nomes ficam visíveis apenas para quem foi convidado. Para remover uma foto ou seus dados, fala com o admin da Roda.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script defer src="js/auth-ui.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

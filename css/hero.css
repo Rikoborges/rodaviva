@@ -1,0 +1,73 @@
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-4);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 25%;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.hero-bg-slide.active {
+  opacity: 1;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(27,21,18,0.5) 0%, rgba(27,21,18,0.1) 25%, rgba(27,21,18,0.1) 55%, rgba(27,21,18,0.9) 100%);
+}
+
+.hero-label {
+  position: absolute;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--cream);
+  max-width: 34ch;
+  z-index: 2;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 75vh;
+  }
+  .hero-bg-slide {
+    background-position: center 15%;
+  }
+  .hero-label {
+    font-size: 0.85rem;
+  }
+}

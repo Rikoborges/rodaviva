@@ -1,0 +1,23 @@
+.item-convite {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--surface);
+  font-size: 0.9rem;
+}
+
+.item-convite:last-child {
+  border-bottom: none;
+}
+
+.item-convite .revogado {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.item-convite button {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
