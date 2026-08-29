@@ -53,3 +53,33 @@
 #input-arquivo {
   display: none;
 }
+
+.item-foto-lote {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--surface);
+}
+
+.item-foto-lote img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.item-foto-lote .campos {
+  flex: 1;
+}
+
+.item-foto-lote textarea {
+  min-height: 50px;
+  margin-bottom: 0;
+}
+
+.item-foto-lote .status-ia {
+  font-size: 0.7rem;
+  color: var(--gold);
+}

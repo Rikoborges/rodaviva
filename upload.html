@@ -56,20 +56,17 @@
     <label for="input-arquivo" class="file-input-label">
       Toca aqui pra escolher uma foto do celular
     </label>
-    <input type="file" id="input-arquivo" accept="image/*">
+    <input type="file" id="input-arquivo" accept="image/*" multiple>
     <a href="index.html"><button class="btn-ghost">Voltar pra timeline</button></a>
   </div>
 
-  <div class="card hidden" id="tela-revisao">
-    <img class="photo-preview" id="preview-foto" alt="">
-    <span class="ia-tag" id="ia-tag">Sugestão gerada</span>
-    <label for="legenda">Legenda</label>
-    <textarea id="legenda" placeholder="Escreve o que rolou nessa foto"></textarea>
-    <div class="actions">
-      <button class="btn-ghost" id="btn-voltar">Escolher outra</button>
-      <button id="btn-publicar">Publicar foto</button>
+  <div class="card hidden" id="tela-revisao" style="max-width:600px;">
+    <h1>Revisar fotos</h1>
+    <div id="lista-fotos"></div>
+    <div class="actions" style="margin-top:var(--space-3);">
+      <button class="btn-ghost" id="btn-voltar">Cancelar tudo</button>
+      <button id="btn-publicar">Publicar todas</button>
     </div>
-    <a href="index.html" style="display:block;text-align:center;margin-top:var(--space-2);font-size:0.85rem;color:var(--muted);">Cancelar e sair sem publicar</a>
   </div>
 </section>
 </main>

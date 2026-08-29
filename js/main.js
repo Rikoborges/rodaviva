@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const { data: { session } } = await supabaseClient.auth.getSession();
-  const nomeSalvo = localStorage.getItem("roda_nome");
+  const fab = document.getElementById("fab-adicionar");
 
-  if (!session && !nomeSalvo) {
-    document.getElementById("btn-adicionar-foto")?.classList.add("hidden");
+  if (session && fab) {
+    fab.classList.remove("hidden");
   }
 
   await carregarTimeline();

@@ -1,53 +1,54 @@
-let arquivoComprimido = null;
-let dataExif = null;
+let itensLote = [];
 
 const LIMITE_FOTOS_CONVIDADO = 20;
 const EMAIL_ADMIN = "rico3036@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
   const inputArquivo = document.getElementById("input-arquivo");
-  const preview = document.getElementById("preview-foto");
   const telaSelecao = document.getElementById("tela-selecao");
   const telaRevisao = document.getElementById("tela-revisao");
-  const legendaTextarea = document.getElementById("legenda");
-  const iaTag = document.getElementById("ia-tag");
+  const listaFotos = document.getElementById("lista-fotos");
   const botaoPublicar = document.getElementById("btn-publicar");
   const botaoVoltar = document.getElementById("btn-voltar");
 
   inputArquivo.addEventListener("change", async () => {
-    const file = inputArquivo.files[0];
-    if (!file) return;
+    const arquivos = Array.from(inputArquivo.files);
+    if (arquivos.length === 0) return;
 
-    const podeSubir = await verificarLimite();
+    const podeSubir = await verificarLimite(arquivos.length);
     if (!podeSubir) {
-      alert(`Você já chegou no limite de ${LIMITE_FOTOS_CONVIDADO} fotos. Peça pro admin se precisar subir mais.`);
+      alert(`Você já chegou perto do limite de ${LIMITE_FOTOS_CONVIDADO} fotos, ou está tentando subir demais de uma vez.`);
       inputArquivo.value = "";
       return;
     }
 
-    dataExif = await lerDataExif(file);
-    arquivoComprimido = await comprimirImagem(file);
-
-    preview.src = URL.createObjectURL(arquivoComprimido);
     telaSelecao.classList.add("hidden");
     telaRevisao.classList.remove("hidden");
+    listaFotos.innerHTML = "";
+    itensLote = [];
 
-    iaTag.textContent = "Gerando sugestão...";
-    legendaTextarea.value = "";
-    legendaTextarea.disabled = true;
-
-    const legendaSugerida = await pedirLegendaIA(arquivoComprimido);
-    legendaTextarea.value = legendaSugerida;
-    legendaTextarea.disabled = false;
-    iaTag.textContent = "Sugestão gerada";
+    for (let i = 0; i < arquivos.length; i++) {
+      const file = arquivos[i];
+      const dataExif = await lerDataExif(file);
+      const comprimida = await comprimirImagem(file);
+      const item = { id: i, blob: comprimida, dataExif, legenda: "" };
+      itensLote.push(item);
+      renderizarItemLote(item, i);
+      pedirLegendaIA(comprimida).then((legenda) => {
+        item.legenda = legenda;
+        const textarea = document.getElementById(`legenda-${i}`);
+        const statusIa = document.getElementById(`status-${i}`);
+        if (textarea) textarea.value = legenda;
+        if (statusIa) statusIa.textContent = legenda ? "Sugestão gerada" : "Escreva a legenda";
+      });
+    }
   });
 
   botaoVoltar.addEventListener("click", () => {
     telaRevisao.classList.add("hidden");
     telaSelecao.classList.remove("hidden");
     inputArquivo.value = "";
-    arquivoComprimido = null;
-    dataExif = null;
+    itensLote = [];
   });
 
   botaoPublicar.addEventListener("click", async () => {
@@ -55,44 +56,52 @@ document.addEventListener("DOMContentLoaded", () => {
     botaoPublicar.textContent = "Publicando...";
 
     const nome = localStorage.getItem("roda_nome") || "Alguém da roda";
-    const nomeArquivo = `${Date.now()}-${Math.random().toString(36).slice(2)}.webp`;
-
-    const { error: erroUpload } = await supabaseClient.storage
-      .from("fotos")
-      .upload(nomeArquivo, arquivoComprimido, { contentType: "image/webp" });
-
-    if (erroUpload) {
-      alert("Não foi possível publicar a foto. Tenta de novo.");
-      botaoPublicar.disabled = false;
-      botaoPublicar.textContent = "Publicar foto";
-      return;
-    }
-
-    const { data: urlPublica } = supabaseClient.storage.from("fotos").getPublicUrl(nomeArquivo);
     const { data: userData } = await supabaseClient.auth.getUser();
 
-    const { error: erroInsercao } = await supabaseClient.from("fotos").insert({
-      imagem_url: urlPublica.publicUrl,
-      enviado_por: nome,
-      user_id: userData.user.id,
-      tirada_em: dataExif ? dataExif.toISOString() : null,
-      legenda_ia: legendaTextarea.dataset.sugestaoOriginal || "",
-      legenda_final: legendaTextarea.value.trim(),
-    });
+    for (const item of itensLote) {
+      const textarea = document.getElementById(`legenda-${item.id}`);
+      const legendaFinal = textarea ? textarea.value.trim() : item.legenda;
+      const nomeArquivo = `${Date.now()}-${item.id}-${Math.random().toString(36).slice(2)}.webp`;
 
-    if (erroInsercao) {
-      alert("Foto subiu, mas não deu pra salvar os dados. Chama o admin.");
-      return;
+      const { error: erroUpload } = await supabaseClient.storage
+        .from("fotos")
+        .upload(nomeArquivo, item.blob, { contentType: "image/webp" });
+
+      if (erroUpload) continue;
+
+      const { data: urlPublica } = supabaseClient.storage.from("fotos").getPublicUrl(nomeArquivo);
+
+      await supabaseClient.from("fotos").insert({
+        imagem_url: urlPublica.publicUrl,
+        enviado_por: nome,
+        user_id: userData.user.id,
+        tirada_em: item.dataExif ? item.dataExif.toISOString() : null,
+        legenda_ia: item.legenda,
+        legenda_final: legendaFinal,
+      });
     }
 
     window.location.href = "index.html";
   });
 });
 
-async function verificarLimite() {
+function renderizarItemLote(item, i) {
+  const listaFotos = document.getElementById("lista-fotos");
+  const div = document.createElement("div");
+  div.className = "item-foto-lote";
+  div.innerHTML = `
+    <img src="${URL.createObjectURL(item.blob)}" alt="">
+    <div class="campos">
+      <span class="status-ia" id="status-${i}">Gerando sugestão...</span>
+      <textarea id="legenda-${i}" placeholder="Legenda dessa foto"></textarea>
+    </div>
+  `;
+  listaFotos.appendChild(div);
+}
+
+async function verificarLimite(quantidadeNova) {
   const { data: userData } = await supabaseClient.auth.getUser();
   if (!userData?.user) return false;
-
   if (userData.user.email === EMAIL_ADMIN) return true;
 
   const { count, error } = await supabaseClient
@@ -100,12 +109,8 @@ async function verificarLimite() {
     .select("id", { count: "exact", head: true })
     .eq("user_id", userData.user.id);
 
-  if (error) {
-    console.error("Erro ao checar limite:", error);
-    return true;
-  }
-
-  return count < LIMITE_FOTOS_CONVIDADO;
+  if (error) return true;
+  return count + quantidadeNova <= LIMITE_FOTOS_CONVIDADO;
 }
 
 async function pedirLegendaIA(blobImagem) {

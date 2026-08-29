@@ -118,3 +118,25 @@ button:disabled {
     transition: none !important;
   }
 }
+
+.fab-adicionar {
+  position: fixed;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wine);
+  border: 2px solid var(--gold);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  z-index: 20;
+  text-decoration: none;
+}
+
+.fab-adicionar:hover {
+  background: var(--wine-hover);
+}
